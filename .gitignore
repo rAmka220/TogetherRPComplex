@@ -1,0 +1,11 @@
+# Releases go in GitHub Releases, not in the Git history.
+*.dll
+*.exe
+*.zip
+*.cfg
+*.log
+.env*
+/BepInEx/
+/RPMaps/
+/build/
+/dist/
