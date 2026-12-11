@@ -1,17 +1,16 @@
 # Комплекс‑19 · Together RP
 
-РП-мод для **Casualties Unknown** и **Together MP**: роли, экономика, документы, телефоны, служебное снаряжение и общий архивный ПК. Это репозиторий релизов и документации.
+РП-мод для **Casualties Unknown** и **Together MP**: роли, экономика, документы, телефоны, служебное снаряжение и общий архивный ПК. Здесь публикуются только сборки **Player** и документация. Сборки хоста **Admin** выдаются через отдельный закрытый канал.
 
-**Новые сборки:** Together **5.5.8**. **Admin** — для хоста, **Player** — для гостей. Для Together 5.5.7 остаются архивы [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
+**Новые сборки:** Together **5.5.8**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
 
 ## Скачать и установить
 
-В разделе [Releases](https://github.com/rAmka220/TogetherRPComplex/releases/latest) выбери обычный ZIP своей редакции. При закрытой игре распакуй папку `BepInEx` из него рядом с `CasualtiesUnknown.exe`. Не ставь Admin и Player одновременно. Файлы `.ota.zip` нужны для обновления DLL из игры.
+В разделе [Releases](https://github.com/rAmka220/TogetherRPComplex/releases/latest) выбери `Player.zip`. При закрытой игре распакуй папку `BepInEx` рядом с `CasualtiesUnknown.exe`. Файлы `.ota.zip` нужны для обновления DLL из игры.
 
 - [Установка и выбор сборки](docs/INSTALL-RU.md)
 - [Обновления через GitHub и отключение РП-мода](docs/UPDATES-RU.md)
-- [Что нового в 2.3.42](release-notes/v2.3.42.md)
-- [Что нового в 2.3.40](release-notes/v2.3.40.md)
+- [Change Log](CHANGELOG.md)
 - [Сторонние компоненты](docs/THIRD-PARTY.md)
 
 После установки открой **Together → Настройки К‑19**. Мод ищет новые версии в GitHub Releases и показывает плашку с переходом между версиями. Скачивание и установка начинаются только по твоей кнопке. Чтобы подключиться к обычному серверу, выключи РП-функции вне лобби.

@@ -1,7 +1,7 @@
 # Установка Комплекса‑19
 
 1. Установи **Together MP 5.5.8** для Casualties Unknown. У хоста и гостей должна быть одна версия Together. Для старой 5.5.7 остаётся [релиз 2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
-2. В [Releases](https://github.com/rAmka220/TogetherRPComplex/releases/latest) найди обычный ZIP (без `.ota` в имени) для своей редакции: **Admin** для хоста или **Player** для гостя.
+2. В [Releases](https://github.com/rAmka220/TogetherRPComplex/releases/latest) найди обычный `Player.zip` (без `.ota` в имени). Сборки **Admin** в этом репозитории не распространяются; хост получает их отдельно.
 3. Закрой игру и распакуй `BepInEx` из ZIP в папку игры. Основная DLL лежит в `BepInEx/plugins/Together`, а `K19PluginGuard.dll`, который не даёт Kotakasi Cheat Menu загрузиться вместе с Комплексом‑19, — в `BepInEx/patchers`. Существующие конфиги, карты и профили не заменяются.
 4. Запусти игру. Хост выбирает РП-карту в меню **Комплекс‑19**, гости подключаются через Together. Копировать JSON карты гостям не нужно.
 
