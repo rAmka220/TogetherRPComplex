@@ -1,5 +1,6 @@
 # Change Log · Комплекс‑19 Player
 
+- [2.3.52 — рублёвые цены, K-19 Mobile, зум и одежда](release-notes/v2.3.52.md)
 - [2.3.50 — хлороформ в медприпасах](release-notes/v2.3.50.md)
 - [2.3.49 — одежда, очки и форма отделов](release-notes/v2.3.49.md)
 - [2.3.48 — личная защита от PvP](release-notes/v2.3.48.md)
