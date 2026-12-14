@@ -2,7 +2,7 @@
 
 РП-мод для **Casualties Unknown** и **Together MP**: роли, экономика, документы, телефоны, служебное снаряжение и общий архивный ПК. Здесь публикуются только сборки **Player** и документация.
 
-**Новые сборки:** Together **5.5.8**, Комплекс‑19 **3.0.1**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
+**Новые сборки:** Together **5.5.8**, Комплекс‑19 **3.0.2**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
 
 ## Скачать и установить
 
