@@ -2,11 +2,15 @@
 
 РП-мод для **Casualties Unknown** и **Together MP**: роли, экономика, документы, телефоны, служебное снаряжение и общий архивный ПК. Здесь публикуются только сборки **Player** и документация.
 
-**Новые сборки:** Together **5.5.8**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
+**Новые сборки:** Together **5.5.8**, Комплекс‑19 **3.0.0**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
 
 ## Скачать и установить
 
 В разделе [Releases](https://github.com/rAmka220/TogetherRPComplex/releases/latest) выбери `Player.zip`. При закрытой игре распакуй папку `BepInEx` рядом с `CasualtiesUnknown.exe`. Файлы `.ota.zip` нужны для обновления DLL из игры.
+
+С версии **3.0.0** Gunsaw Genetics лежит внутри этой же DLL: 17 видов, способности, звуки и русификатор. Отдельный мод, `GGmpFullReleasePatch` и правку файлов вручную ставить не нужно — при первом запуске всё распаковывается само в `BepInEx/plugins/GunsawGenetics`. Если эти файлы уже стоят от прошлой установки, удали их, чтобы не было двух копий.
+
+Нужен **CUCoreLib** в `BepInEx/plugins` — он приходит вместе с Together. Gunsaw Genetics рассчитан на CUCoreLib не ниже 1.5.0; если мод пишет об ошибке CUCoreLib, обнови его.
 
 - [Установка и выбор сборки](docs/INSTALL-RU.md)
 - [Обновления через GitHub и отключение РП-мода](docs/UPDATES-RU.md)

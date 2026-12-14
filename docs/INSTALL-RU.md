@@ -3,9 +3,12 @@
 1. Установи **Together MP 5.5.8** для Casualties Unknown. У хоста и гостей должна быть одна версия Together. Для старой 5.5.7 остаётся [релиз 2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
 2. В [Releases](https://github.com/rAmka220/TogetherRPComplex/releases/latest) найди обычный `Player.zip` (без `.ota` в имени). Сборки **Admin** в этом репозитории не распространяются; хост получает их отдельно.
 3. Закрой игру и распакуй `BepInEx` из ZIP в папку игры. Основная DLL лежит в `BepInEx/plugins/Together`, а `K19PluginGuard.dll`, который не даёт Kotakasi Cheat Menu загрузиться вместе с Комплексом‑19, — в `BepInEx/patchers`. Существующие конфиги, карты и профили не заменяются.
-4. Запусти игру. Хост выбирает РП-карту в меню **Комплекс‑19**, гости подключаются через Together. Копировать JSON карты гостям не нужно.
+4. Первый запуск нужен, чтобы патчер распаковал Gunsaw Genetics в `BepInEx/plugins/GunsawGenetics` (1859 файлов) и включил русский язык; дай игре дойти до меню. В `BepInEx/LogOutput.log` появится `Gunsaw Genetics unpacked from the Kompleks-19 DLL` и `Gunsaw Genetics language set to Russian`. Отдельно Gunsaw, `GGmpFullReleasePatch` и `GGWoundViewMPFix` ставить не надо — если они остались от прошлой установки, удали их.
+5. Запусти игру. Хост выбирает РП-карту в меню **Комплекс‑19**, гости подключаются через Together. Копировать JSON карты гостям не нужно.
 
 На хосте `rpcomplex Structure.ms2_9.json` запускает указанную карту, если её JSON уже лежит в `RPMaps`. Не переименовывай `Structure.ms2_9.json`: профили привязаны к имени карты. Пакеты обновления не меняют `RPMaps` и сохранения.
+
+Для Gunsaw Genetics нужен **CUCoreLib** не ниже 1.5.0 в `BepInEx/plugins` — он приходит вместе с Together. Если мод пишет, что CUCoreLib не найден или слишком старый, обнови его.
 
 В `.ota.zip` только основная DLL и манифест для обновления из игры. При переходе с версии без загрузочного компонента возьми `K19PluginGuard.dll` из обычного ZIP и скопируй его один раз при закрытой игре. С 2.3.46 DOOM Shareware встроен в DLL, а с 2.3.56 туда же встроено настоящее оформление Windows XP. Внешний набор XP и пользовательские WAD-файлы архивы не заменяют; своя папка `PC/XP` по-прежнему имеет приоритет.
 
