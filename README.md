@@ -2,13 +2,13 @@
 
 РП-мод для **Casualties Unknown** и **Together MP**: роли, экономика, документы, телефоны, служебное снаряжение, общий архивный ПК, магазин бочек с жидкостями и электрика офиса с ремонтом. Здесь публикуются только сборки **Player** и документация.
 
-**Новые сборки:** Together **5.5.9**, игра **1.1.0**, Комплекс‑19 **3.1.0**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
+**Новые сборки:** Together **5.5.9**, игра **1.1.0**, Комплекс‑19 **3.1.1**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
 
 ## Скачать и установить
 
 В разделе [Releases](https://github.com/rAmka220/TogetherRPComplex/releases/latest) выбери `Player.zip`. При закрытой игре распакуй папку `BepInEx` рядом с `CasualtiesUnknown.exe`. Файлы `.ota.zip` нужны для обновления DLL из игры.
 
-С версии **3.0.0** Gunsaw Genetics лежит внутри этой же DLL: 17 видов, способности, звуки и русификатор. Отдельный мод, `GGmpFullReleasePatch` и правку файлов вручную ставить не нужно — при первом запуске всё распаковывается само в `BepInEx/plugins/GunsawGenetics`. Если эти файлы уже стоят от прошлой установки, удали их, чтобы не было двух копий.
+С версии **3.1.1** Gunsaw Genetics больше не входит в Комплекс‑19, а выбор персонажа снова идёт через обычный экран выбора персонажа и скинов игры. Если файлы Gunsaw Genetics остались от прошлой установки Комплекса‑19 (папка `BepInEx/plugins/GunsawGenetics` с маркером `.k19-payload`, а также `GGmpFullReleasePatch.dll` и `GGWoundViewMPFix.dll` с отметкой `.k19`, совпадающей с их SHA‑256), сторож удалит их при первом запуске. Отдельно установленный Gunsaw Genetics и старые конфиги `GunsawGenetics*.cfg` не трогаются.
 
 Нужен **CUCoreLib** в `BepInEx/plugins` — он приходит вместе с Together и обновляет себя сам. Если в логе есть жалоба на старый CUCoreLib, дай игре обновиться и запусти её снова.
 
