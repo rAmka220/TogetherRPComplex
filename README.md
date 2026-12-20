@@ -2,13 +2,13 @@
 
 РП-мод для **Casualties Unknown** и **Together MP**: роли, экономика, документы, телефоны, служебное снаряжение, общий архивный ПК, магазин бочек с жидкостями и электрика офиса с ремонтом. Здесь публикуются только сборки **Player** и документация.
 
-**Новые сборки:** Together **5.5.9**, игра **1.1.0**, Комплекс‑19 **3.1.3**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
+**Новые сборки:** Together **5.5.9**, игра **1.1.0**, Комплекс‑19 **3.1.4**. Для Together 5.5.7 остаётся Player [2.3.40](https://github.com/rAmka220/TogetherRPComplex/releases/tag/v2.3.40).
 
 ## Скачать и установить
 
 В разделе [Releases](https://github.com/rAmka220/TogetherRPComplex/releases/latest) выбери `Player.zip`. При закрытой игре распакуй папку `BepInEx` рядом с `CasualtiesUnknown.exe`. Файлы `.ota.zip` нужны для обновления DLL из игры.
 
-С версии **3.1.3** в DLL встроены сторонние моды: CUEmotes 1.3.0, Genetic Disease Roulette 1.0.0, CasualtiesTogetherRangedWhisper 1.1.0, NewClothing 1.7.0 и WEARandTEAR 3.0.3 (плюс запасная копия CUCoreLib 1.2.1). Отдельно ставить их не нужно: при первом запуске они распаковываются в `BepInEx/config/RPComplex19/Mods`, а уже установленная в игре копия того же мода остаётся в приоритете. Кастомная одежда `k19_*` из магазина убрана, ранее купленные вещи остаются штатными предметами. На карте `Structure67.ms2.json` продаются комнаты — см. [docs/ROOMS67-RU.md](docs/ROOMS67-RU.md).
+С версии **3.1.3** в DLL встроены сторонние моды: CUEmotes 1.3.0, Genetic Disease Roulette 1.0.0, CasualtiesTogetherRangedWhisper 1.1.0, NewClothing 1.7.0 и WEARandTEAR 3.0.3 (плюс запасная копия CUCoreLib 1.2.1). Отдельно ставить их не нужно: при первом запуске они распаковываются в `BepInEx/config/RPComplex19/Mods`, а уже установленная в игре копия того же мода остаётся в приоритете. Кастомная одежда `k19_*` из магазина убрана, ранее купленные вещи остаются штатными предметами. С версии **3.1.4** в `!shop` → **Одежда** продаётся одежда из NewClothing и WEARandTEAR (153 вещи, 330–2 250 ₽) — см. [docs/WARDROBE-RU.md](docs/WARDROBE-RU.md). На карте `Structure67.ms2.json` продаются комнаты — см. [docs/ROOMS67-RU.md](docs/ROOMS67-RU.md).
 
 С версии **3.1.1** Gunsaw Genetics больше не входит в Комплекс‑19, а выбор персонажа снова идёт через обычный экран выбора персонажа и скинов игры. Если файлы Gunsaw Genetics остались от прошлой установки Комплекса‑19 (папка `BepInEx/plugins/GunsawGenetics` с маркером `.k19-payload`, а также `GGmpFullReleasePatch.dll` и `GGWoundViewMPFix.dll` с отметкой `.k19`, совпадающей с их SHA‑256), сторож удалит их при первом запуске. Отдельно установленный Gunsaw Genetics и старые конфиги `GunsawGenetics*.cfg` не трогаются.
 
@@ -17,7 +17,7 @@
 - [Установка и выбор сборки](docs/INSTALL-RU.md)
 - [Обновления через GitHub и отключение РП-мода](docs/UPDATES-RU.md)
 - [Change Log](CHANGELOG.md)
-- [Одежда и встроенные моды NewClothing и WEARandTEAR](docs/WARDROBE-RU.md)
+- [Одежда в магазине и встроенные моды NewClothing и WEARandTEAR](docs/WARDROBE-RU.md)
 - [Комнаты на Structure67: цены и команда !room](docs/ROOMS67-RU.md)
 - [Сторонние компоненты](docs/THIRD-PARTY.md)
 

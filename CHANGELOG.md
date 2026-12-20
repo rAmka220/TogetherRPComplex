@@ -1,5 +1,6 @@
 # Change Log · Комплекс‑19 Player
 
+- [3.1.4 — одежда NewClothing и WEARandTEAR вернулась в магазин (!shop → Одежда)](release-notes/v3.1.4.md)
 - [3.1.3 — встроенные CUEmotes, GeneticRoulette, Whisper, NewClothing и WEARandTEAR, без кастомной одежды, комнаты на Structure67](release-notes/v3.1.3.md)
 - [3.1.2 — шахтёрам меньше платят за руду, зарплаты по ролям немного снижены](release-notes/v3.1.2.md)
 - [3.1.1 — Collars и Confinements гарантированно ставятся, Gunsaw и кастомное меню выбора персонажей убраны](release-notes/v3.1.1.md)
