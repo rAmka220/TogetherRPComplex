@@ -1,5 +1,18 @@
 # Change Log · Комплекс‑19 Player
 
+## 3.2.4 — 30 декабря 2026
+
+«Дурак» снова создаёт комнаты и получает настоящие картинки карт; у Альбиноса (Gunsaw Genetics) сердце перезапускается через 30 с после остановки, если крови больше 2 л, а при 2 л и меньше срабатывает Last Stand.
+
+**Исправлено**
+- **«Дурак»: комнаты снова создаются, хост может играть.** В Together у хоста `ScavPlayer.playerId == 0`, а `ComplexChipDurak.cs` везде считал `PlayerId == 0` пустым местом: комната хоста не рассылалась, не попадала в список и не начиналась. Все проверки `PlayerId == 0` / `!= 0` убраны (`DurakSyncRoom`, `DurakSyncLobbyOnly`/`BuildDurakRoomList`, `DurakActiveCount`, `DurakNextActive`, `DurakAnyoneCanAdd`, `PruneDurakRooms`, `DurakEndBout`, `DurakStart` и др.); свободные места и так удаляются через `RemoveAt`/`RemoveAll(x => x.Gone)`, вышедшие помечаются `Gone`.
+
+**Новое**
+- **Картинки карт в «Дураке».** Лица 36 карт (6–туз) «Атласной колоды» (Adolf Charlemagne, CC0, Wikimedia Commons) и рубашка: SVG → PNG 180×270 → атлас 10×4 `RPComplex.Durak.Atlas.png` в ресурсах DLL. Стол, рука, колода с рубашкой, счётчик колоды и козырь (туз козырной масти) рисуются текстурами через `GUI.DrawTextureWithTexCoords` (`ChipDurakCard`/`ChipDurakBack`/`ChipDurakCell` в `ComplexChipDurak.cs`); без атласа остаётся текстовая отрисовка. Исходники — `assets/durak/`.
+- **Альбинос: сердце перезапускается через 30 с после остановки.** `AdvanceAlbinoHearts` в `ComplexMedicalEvents.cs` (хост, каждый кадр): отсчёт с момента `heartRate < 20` (`inCardiacArrest`), сброс при самостоятельном сердцебиении или смерти. Через 30 с при крови `bloodToLitersBody(bloodVolume) * bloodScale > 2` — `RestartAlbinoHeart` (`fibrillationProgress = 0`, `fibrillationForced = false`, `heartRate = 120`, давление ≥ 100, кислород ≥ 80, дыхание ≥ 60, `heartProg = -1`, затем `syncMedicalHealth`), гостю — личное сообщение. При крови ≤ 2 л — `ComplexDisableLastStandPatch.Allowed = true` + `Body_TryLastStand_MultiplayerPatch.ForceLastStand(body)`. В шкале медкарты 2 л соответствует `bloodVolume = −20` (при 0 показывается 2,50 л, норма 5 л).
+
+[Подробности релиза →](release-notes/v3.2.4.md)
+
 ## 3.2.3 — 30 декабря 2026
 
 Человеческие карточки снова дают человека, а встроенное обновление больше не зависит от поля `digest` в API GitHub.
