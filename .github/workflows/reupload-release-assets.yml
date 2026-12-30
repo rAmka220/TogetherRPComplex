@@ -1,0 +1,38 @@
+name: Reupload release assets
+
+on:
+  push:
+    paths:
+      - .github/workflows/reupload-release-assets.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reupload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-upload release assets through the REST API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="$(gh release view --repo "$REPO" --json tagName -q .tagName)"
+          echo "Release: $TAG"
+          mkdir -p "$RUNNER_TEMP/rel"
+          gh release download "$TAG" --repo "$REPO" --dir "$RUNNER_TEMP/rel"
+          (cd "$RUNNER_TEMP/rel" && sha256sum -c SHA256SUMS.txt)
+          gh release view "$TAG" --repo "$REPO" --json assets -q '.assets[].name' > "$RUNNER_TEMP/names.txt"
+          while IFS= read -r name; do
+            [ -n "$name" ] || continue
+            gh release delete-asset "$TAG" "$name" --repo "$REPO" --yes
+          done < "$RUNNER_TEMP/names.txt"
+          cd "$RUNNER_TEMP/rel"
+          for f in *; do
+            [ "$f" = "SHA256SUMS.txt" ] && continue
+            gh release upload "$TAG" "$f" --repo "$REPO"
+          done
+          gh release upload "$TAG" SHA256SUMS.txt --repo "$REPO"
+          gh release view "$TAG" --repo "$REPO" --json assets -q '.assets[] | [.name, (.size|tostring), (.digest // "none")] | @tsv'
