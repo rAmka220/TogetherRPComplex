@@ -1,5 +1,19 @@
 # Change Log · Комплекс‑19 Player
 
+## 3.2.9 — 31 декабря 2026
+
+Бронь «Вояджера» привязана к Steam‑профилю `76561199596513703` (ник MaKsUtKa7): карточка показывает «Забронирован MaKsUtKa7», а взять вид не может никто, кроме владельца этого Steam‑аккаунта.
+
+**«Вояджер»: бронь по SteamID**
+- В `ComplexSpeciesUnique.cs` константы брони заменены: `PickReservedOwner = "MaKsUtKa7"`, `PickReservedSteamId = 76561199596513703UL`, `PickReservedPersistentId = "STEAM_76561199596513703"`. Новый `PickPlayerIsReserver(ScavPlayer, fallbackName)` сначала сравнивает `ScavPlayer.SteamId`, затем persistent‑id Together (`STEAM_…`) и только при отсутствии Steam (Direct‑IP, SteamId = 0) — ник `MaKsUtKa7` без учёта регистра. Поэтому смена ника бронь не снимает, а другой Steam‑аккаунт с тем же ником «Вояджера» не получит.
+- `HostPickOwner` получил параметр `notPlayer`; его передают все вызовы: `IsPickTakenByOther` (локальный игрок), `HostTryReservePick`, `HostCommitPick`, `HostAcceptSpeciesClaim`, `ReceivePickReserve`, `HostPickFreeForSlot` и проверка пика Gunsaw в `ComplexSpeciesAdmin.cs`.
+- `BroadcastReservedPick`, `SendPickSnapshot` и `ReceivePickTaken` определяют владельца через `PickPlayerIsReserver` (раньше — по строке имени), чтобы бронь не приходила самому MaKsUtKa7 и приходила всем остальным. Текст «Забронирован MaKsUtKa7» и метка «БРОНЬ» — как в 3.2.8 (`PickTakenText`, `ComplexSpeciesPick.cs`). Новых пакетов нет.
+
+**Сборка**
+- `ReleaseVersion` = `3.2.9`. Изменены `ComplexSpeciesUnique.cs`, `ComplexSpeciesAdmin.cs`, `ComplexPlugin.cs`; новых файлов нет.
+- SHA‑256 DLL: Player `9f9c01c2…` (162 796 032 байт), Admin `1d17f587…` (162 936 832 байт); guard: Player `12067f83…`, Admin `05bdca7f…`. `Player.zip` `bdbd4adc…`, `.ota.zip` `ebc2fc60…` (`K19-OTA-1 / Player / 5.5.11 / 3.2.9`).
+- Проверено: сборка без ошибок против Together 5.5.11, в метаданных обеих DLL `MaKsUtKa7`, `STEAM_76561199596513703`, `Забронирован `, `БРОНЬ`, версия `3.2.9`, прежнего `MarikGetReal` нет; `testzip()` у архивов, `SHA256SUMS.txt`; Admin 3.2.9 установлен в Steam‑игру (прежние 3.2.8 — как `.pre-328`). В живой игре не проверялось: бронь у хоста и гостей, отказ другому Steam‑аккаунту с тем же ником, вход MaKsUtKa7 по SteamID.
+
 ## 3.2.8 — 31 декабря 2026
 
 Карточка «Вояджер» забронирована за игроком MarikGetReal: другие игроки не могут взять этот вид, а в окне выбора написано «Забронирован MarikGetReal».
