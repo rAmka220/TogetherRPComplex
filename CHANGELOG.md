@@ -1,5 +1,20 @@
 # Change Log · Комплекс‑19 Player
 
+## 3.2.14 — 1 января 2027
+
+Исправлено плавающее зависание на старте: после дисклеймера, при входе в главное меню, игра иногда замирала на 40–240 секунд (окно активно, кадры не идут), потом отпускало само. Виновата была загрузка аудио Gunsaw Genetics через UnityWebRequest.
+
+**Зависание на старте**
+- Причина: `SpeciesAbilityManager.Start` в Gunsaw Genetics запускал 13 загрузок локальных OGG‑файлов через `UnityWebRequestMultimedia.GetAudioClip(file://…)` (`LoadCustomAudioClip` ×6 — музыка Albino и звуки «Вояджера»; `CustomLastStandAudio.PreloadAll` ×7 — дроны Last Stand) и проверку обновления на pastebin. Под Proton главный поток застревал в бесконечном `WaitForMultipleObjectsEx` внутри `SendWebRequest` (в стеке `UnityPlayer.dll` и `mono-2.0-bdwgc.dll`). Зависание плавающее: без исправления 3 из 8 запусков с отключённой проверкой обновлений Gunsaw; сериализация запросов — 2 из 2 зависаний, задержка на 10 с — 2 из 2; без стартовой загрузки аудио Gunsaw — 0 из 8.
+- Исправление (`ComplexEmbeddedNetGuard.cs`): проверка обновлений Gunsaw (`UpdateNotifierUI.CheckForUpdate`) пропускается; `SpeciesAbilityManager.LoadCustomAudioClip` и `CustomLastStandAudio.PreloadAll` заменены на локальное декодирование тех же файлов через `CUCoreLib.Helpers.AssetLoader.LoadAudioFromFile` (NVorbis/NAudio), по одному файлу за кадр, без `UnityWebRequest`. Звуки Gunsaw сохраняются (6 музыкальных/голосовых клипов и 7 дронов Last Stand); в лог пишутся `Kompleks-19: Gunsaw last-stand audio decoded 7/7 without UnityWebRequest.` и штатное `[AUDIO] Loaded 6/0 audio clips.` от Gunsaw. Если CUCoreLib недоступен, звуки не загружаются (предупреждение в логе), зависания нет.
+- Всё остальное из 3.2.13 остаётся: без диагностики «K19 hitch»/«K19 slow», поздний вход с повторным запросом seed, удаление треков из плейлиста, запасной Hitmo, звук взрыва чипа как «Сдаться».
+
+**Сборка**
+- `ReleaseVersion` = `3.2.14`. Изменены: `ComplexPlugin.cs`, `ComplexEmbeddedNetGuard.cs` (файл вынесен из симлинка в реальную копию оверлея). Остальные файлы — как в 3.2.13.
+- SHA‑256 DLL: Player `169586c6…` (163 202 560 байт), Admin `d448f99e…` (163 344 384 байт); guard без изменений: Player `12067f83…`, Admin `05bdca7f…`. `Player.zip` `f845e6e8…` (120 745 504 байт), `.ota.zip` `b45ffcf6…` (120 736 853 байт, `K19-OTA-1 / Player / 5.5.11 / 3.2.14`). `SHA256SUMS.txt` `2386f142…`.
+- Встроенных ресурсов 1446 (как в 3.2.13, новых нет). `K19Update.exe`, `Kompleks19.Browser.exe`, `K19PluginGuard.dll` взяты из 3.2.13 без изменений; `K19-Player-Setup.exe` (30208 байт, sha256 `a1728bf1…`) и `K19-DOOM-3.1.1-Sources.zip` не менялись.
+- Проверено: обе редакции собраны без ошибок против Together 5.5.11, в метаданных обеих DLL есть `3.2.14`; `Player.zip`/`.ota.zip` целые; 13 из 13 запусков Admin‑редакции 3.2.14 в Steam‑игре с Gunsaw Genetics (`DisableUpdateNotifications = false`) прошли без зависания (включая 5 из 5 на финальной сборке), в логе `Kompleks-19: Gunsaw last-stand audio decoded 7/7 without UnityWebRequest.` и `[AUDIO] Loaded 6/0 audio clips.`.
+
 ## 3.2.13 — 1 января 2027
 
 Убрана диагностика зависаний кадров, добавленная в 3.2.12; всё остальное из 3.2.12 без изменений.
