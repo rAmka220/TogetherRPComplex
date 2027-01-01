@@ -1,5 +1,31 @@
 # Change Log · Комплекс‑19 Player
 
+## 3.2.17 — 1 января 2027
+
+Скин Милки снова работает в мультиплеере; у Вельвет и Дюны больше не светятся глаза; щупальца Вельвет больше не видны в чужих панелях.
+
+**Скин Милки снова работает (в том числе в мультиплеере)**
+- Исправлен баг, из-за которого у Милки пропадало тело (`skin-check … pass=0`). Причина: `BakedSprites.ForSlot(3)` в `GGmpFullReleasePatch.dll` возвращал спрайты слота 3 от Experiment-рига, а `AliasToExperiment` переводил `milky*` в `experiment*`; спрайта `experimenttorso` в этом наборе нет, поэтому проверка скина не проходила. Встроенный набор `MilkyBase.st1` (34 спрайта) при этом не использовался, потому что загрузчик читает только ресурсы с шаблоном `*.Baked.stN.*`.
+- Добавлен Harmony-постфикс K19 на `GunsawGenetics.BakedSprites.ForSlot(int)`: для `slot == 3` он возвращает кэшированный словарь спрайтов, загруженных из ресурсов GGMP-сборки `GunsawGenetics.Baked.MilkyBase.st1.{Body,Head}.*.png` (имя спрайта — предпоследний сегмент имени ресурса, PPU 8, `FilterMode.Point`, `TextureFormat.RGBA32`, как в штатном `BakedSprites.Load`). В карту также добавлены алиасы `milky*` → `experiment*`, чтобы при смене вида админом Experiment-риг получал корректные спрайты.
+- Поскольку `GgSpriteForce.Paint` кладёт результат `ForSlot(slot)` в `GGSpriteReplacer.BodySprites[body]`, фикс работает и для вызовов GGMP, и для `PaintSpeciesBody`/`ForceSpeciesOnHost` Комплекса‑19. В `SpeciesFaceSprite` добавлен обратный fallback `experiment*` → `milky*` (и `HeadDisfigured*` → `milkydisfigure*`) для карты `MilkyBase`.
+- Новый файл `ComplexMilkySkin.cs`; изменены `ComplexSpeciesAdmin.cs`, `ComplexPlugin.cs` (подключение хука в `StartRoleplayRuntime`).
+
+**У Вельвет и Дюны больше не светятся глаза**
+- Раньше у Вельвет и Дюны в темноте вокруг глаз было заметное свечение, а старые версии Комплекса‑19 дополнительно записывали яркие PNG в `CustomSprites/Velvet/default/Head`. Теперь свечение полностью подавляется.
+- Добавлен Harmony-постфикс K19 на `FacialExpression.Update` с приоритетом `Priority.Last` (выполняется после `MilkyEyeLightPatch` Gunsaw): каждый кадр для тел Вельвет и Дюны выставляется `eyeLight.intensity = 0`, при этом спрайты глаз не осветляются. Милки не затрагивается. Вид определяется через `ComplexSpecies.GunsawName(body)` (`Velvet` / `Dune`), для стоковой Дюны с пустым именем — по `charType == 2`.
+- В `ComplexVelvetRules.cs` прежняя запись ярких спрайтов заменена на `RestoreEyes`: при старте 8 оригинальных тёмных PNG из `assets/velvet/eyes` восстанавливаются в `CustomSprites/Velvet/default/Head` только если текущий файл совпадает по SHA‑256 с одним из старых ярких PNG. Файлы, изменённые пользователем, не трогаются. В `assets/velvet/eyes` теперь лежат оригинальные тёмные спрайты, а не «светящиеся».
+- Новый файл `ComplexEyeGlow.cs`; изменены `ComplexVelvetRules.cs`, `ComplexPlugin.cs`.
+
+**Щупальца Вельвет больше не видны у неё в чужой панели**
+- Исправлен баг, из-за которого локальная Вельвет видела свои щупальца (`ghostImages`) в панели повреждений чужого тела. Теперь щупальца привязаны к конкретному телу и изображению: при смене тела или вида лишние объекты удаляются (`CleanVelvetTendrils`, `CleanGhostLimbObjects`, проверки `IsCurrentImage` / `IsCurrentLimb`), а `BuildVelvetTendrils` / `KeepVelvetTendrils` пересоздают их только для актуального тела Вельвет.
+- Изменён `ComplexHostSpecies.cs`.
+
+**Сборка**
+- `ReleaseVersion` = `3.2.17`. Новые файлы: `ComplexMilkySkin.cs`, `ComplexEyeGlow.cs`. Изменены: `ComplexHostSpecies.cs`, `ComplexSpeciesAdmin.cs`, `ComplexVelvetRules.cs`, `ComplexPlugin.cs` (версия и установка хуков). В `assets/velvet/eyes` заменены 8 PNG на оригинальные тёмные.
+- SHA‑256 DLL: Player `1901eed0…` (163 216 896 байт), Admin `9b5e8957…` (163 358 720 байт); guard без изменений: Player `12067f83…`, Admin `05bdca7f…`. `Player.zip` `705c6057…` (120 742 019 байт), `.ota.zip` `491dbcd6…` (120 733 368 байт, `K19-OTA-1 / Player / 5.5.11 / 3.2.17`). `SHA256SUMS.txt` `30f8ba68…`, DOOM `10138c8f…`, Setup `a1728bf1…` (30208 байт, не менялся).
+- `K19Update.exe`, `Kompleks19.Browser.exe`, `K19PluginGuard.dll` взяты из 3.2.16 без изменений; остальные игровые ресурсы не менялись.
+- Проверено: обе редакции собраны без ошибок против Together 5.5.11; `Player.zip` и `.ota.zip` целые, `K19-OTA.txt` = 3.2.17, DLL внутри совпадает с `build-3.2.17/Player`, суммы сверены. В живой игре 3.2.17 не проверялась.
+
 ## 3.2.16 — 1 января 2027
 
 «Дурак» сам открывает стол при входе в комнату и старте игры, карты в нём стали крупными и читаемыми; щупальца Вельвет теперь видны на её теле у всех игроков; пульт ошейников снова показывает до 15 игроков.
